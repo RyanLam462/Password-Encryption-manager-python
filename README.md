@@ -1,15 +1,15 @@
 # Password Encryption Manager
 
-A web-based password manager built with **Django** and **Python**. Passwords are encrypted using a unique key per user — nothing is ever stored in plain text.
+A web-based password manager built with **Django** and **Python**. Passwords are encrypted using a unique key per user, nothing is ever stored in plain text.
 
 ## Features
 
-- **Sign up / Login / Logout** — Standard user authentication
-- **Encrypted Vault** — Add, view, edit, and delete password entries (website, username/email, password, note)
-- **Per-User Encryption** — Each account has its own Fernet symmetric encryption key
-- **CSV Import / Export** — Bulk import or export your passwords as a `.csv` file
-- **Account Settings** — Change your master password or delete your account
-- **Strong Password Enforcement** — 12+ chars, upper, lower, digit, special character, no spaces
+- **Sign up / Login / Logout** - Standard user authentication
+- **Encrypted Vault** - Add, view, edit, and delete password entries (website, username/email, password, note)
+- **Per-User Encryption** - Each account has its own Fernet symmetric encryption key
+- **CSV Import / Export** - Bulk import or export your passwords as a `.csv` file
+- **Account Settings** - Change your master password or delete your account
+- **Strong Password Enforcement** - 12+ chars, upper, lower, digit, special character, no spaces
 
 ## Tech Stack
 
@@ -45,7 +45,7 @@ Then open **http://127.0.0.1:8000/** in your browser.
 
 ## How Encryption Works
 
-On sign-up, a unique Fernet key is generated and saved to the user's profile. Passwords are encrypted before being written to the database and decrypted in memory when accessed — plain text is never stored.
+On sign-up, a unique Fernet key is generated and saved to the user's profile. Passwords are encrypted before being written to the database and decrypted in memory when accessed, plain text is never stored.
 
 ## CSV Import Format
 
