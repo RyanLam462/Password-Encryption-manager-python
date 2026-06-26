@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete Account | Password Vault</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #2c3e50);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .auth-container {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            width: 100%;
+            max-width: 450px;
+            padding: 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .auth-container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            z-index: -1;
+        }
+
+        .auth-icon {
+            width: 90px;
+            height: 90px;
+            background: linear-gradient(135deg, #3498db, #8e44ad);
+            border-radius: 50%;
+            margin: 0 auto 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .auth-icon i {
+            font-size: 40px;
+            color: white;
+        }
+
+        .auth-title {
+            color: white;
+            font-size: 32px;
+            margin-bottom: 5px;
+            letter-spacing: 1px;
+            font-weight: 600;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .auth-subtitle {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+            margin-bottom: 30px;
+            letter-spacing: 0.5px;
+        }
+
+        .auth-form {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .input-group {
+            position: relative;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 15px 20px 15px 50px;
+            border: 1px solid rgba(255, 255, 255, 0.1); 
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 50px;
+            color: white;
+            font-size: 16px;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus {
+            background: rgba(0, 0, 0, 0.3);
+            border-color: rgba(52, 152, 219, 0.5);
+            box-shadow: 0 0 15px rgba(52, 152, 219, 0.3);
+        }
+
+        .input-group .input-icon {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 20px;
+        }
+
+        .btn-submit,
+        .btn-link { 
+            display: block;
+            width: 100%;
+            padding: 16px; 
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 1px;
+            text-align: center;
+            border: none;
+        }
+
+        .btn-submit {
+            background: linear-gradient(to right, #3498db, #8e44ad);
+            color: white;
+            margin-bottom: 15px;
+            text-transform: uppercase; 
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+            background: linear-gradient(to right, #2980b9, #9b59b6);
+        }
+
+        .btn-submit:active {
+            transform: translateY(1px);
+        }
+
+        .btn-link {
+            padding: 14px; 
+            text-decoration: none;
+        }
+
+        .btn-secondary {
+            background: rgba(231, 76, 60, 0.15);
+            color: #e74c3c;
+            border: 1px solid rgba(231, 76, 60, 0.3);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(231, 76, 60, 0.25);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.2);
+        }
+
+        .security-info,
+        .alert-message { 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px; 
+        }
+
+        .security-info {
+            margin-top: 30px;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 12px;
+        }
+
+        .security-info i {
+            font-size: 14px;
+        }
+
+        .alert-message {
+            padding: 12px 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-weight: 500;
+            gap: 10px; 
+        }
+
+        .alert-error {
+            color: #e74c3c;
+            background: rgba(231, 76, 60, 0.15);
+            border: 1px solid rgba(231, 76, 60, 0.3);
+        }
+
+        .alert-success {
+            color: #2ecc71;
+            background: rgba(46, 204, 113, 0.15);
+            border: 1px solid rgba(46, 204, 113, 0.3);
+        }
+
+        .decoration, .decoration-2 { 
+            position: absolute;
+            border-radius: 50%;
+            z-index: -1;
+        }
+
+        .decoration {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, rgba(52, 152, 219, 0.2), transparent);
+            top: -30px;
+            right: -30px;
+        }
+
+        .decoration-2 {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, rgba(142, 68, 173, 0.2), transparent);
+            bottom: -20px;
+            left: -20px;
+        }
+
+        .footer {
+            position: absolute;
+            bottom: 15px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 12px;
+        }
+
+        @media (max-width: 480px) {
+            .auth-container {
+                padding: 30px 20px;
+            }
+
+            .auth-title {
+                font-size: 26px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-icon"><i class="fas fa-trash"></i></div>
+
+        <h1 class="auth-title">Delete Account</h1>
+        <p class="auth-subtitle">Secure Your Digital Life</p>
+
+        <form method="POST" autocomplete="off" class="auth-form">
+            {% csrf_token %}
+            <div class="input-group">
+                <i class="fas fa-lock input-icon"></i>
+                <input type="password" name="password" placeholder="Enter Your Password" required class="form-input" id="current-password-field">
+            </div>
+            <div class="input-group">
+                <i class="fas fa-lock input-icon"></i>
+                <input type="password" name="re_enter_password" placeholder="Re-enter Your Password" required class="form-input" id="confirm-password-field">
+            </div>
+            <button type="submit" class="btn-submit">Delete Account</button>
+        </form>
+        
+        <!-- Django template messages for success or error feedback -->
+        {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+            <div class="alert-message alert-{% if message.tags == 'error' %}error{% endif %}">
+                <i class="fas fa-{% if message.tags == 'error' %}exclamation-circle{% endif %}"></i>
+                {{ message }}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <a href="{% url 'settings' %}" class="btn-link btn-secondary"><i class="fas fa-times"></i> Return To Settings</a>
+
+        <div class="security-info"><i class="fas fa-shield-alt"></i><span>256-bit AES encryption • Secure storage</span></div>
+
+        <div class="decoration"></div>
+        <div class="decoration decoration-2"></div>
+
+        <div class="footer">&copy; 2025 Secure Vault • All rights reserved</div>
+    </div>
+</body>
+</html>

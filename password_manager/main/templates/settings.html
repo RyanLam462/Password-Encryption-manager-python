@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings | Password Vault</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #2c3e50);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .vault-container {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            width: 100%;
+            max-width: 450px;
+            padding: 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .vault-container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            z-index: -1;
+        }
+
+        .vault-icon {
+            width: 90px;
+            height: 90px;
+            background: linear-gradient(135deg, #3498db, #8e44ad);
+            border-radius: 50%;
+            margin: 0 auto 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .vault-icon i {
+            font-size: 40px;
+            color: white;
+        }
+
+        h1 {
+            color: white;
+            font-size: 32px;
+            margin-bottom: 5px;
+            letter-spacing: 1px;
+            font-weight: 600;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .subtitle {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+            margin-bottom: 30px;
+            letter-spacing: 0.5px;
+        }
+
+        .action-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .add-password-form { 
+            background: rgba(0, 0, 0, 0.15);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .form-actions { 
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 1px;
+            text-decoration: none;
+            text-align: center;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(to right, #3498db, #8e44ad);
+            color: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+            background: linear-gradient(to right, #2980b9, #9b59b6);
+        }
+
+        .btn-cancel { 
+            background: rgba(231, 76, 60, 0.15);
+            color: #e74c3c;
+            border: 1px solid rgba(231, 76, 60, 0.3);
+        }
+
+        .btn-cancel:hover {
+            background: rgba(231, 76, 60, 0.25);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.2);
+        }
+
+        .security-info {
+            margin-top: 30px;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .security-info i {
+            font-size: 14px;
+        }
+
+        .decoration {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(52, 152, 219, 0.2), transparent);
+            top: -30px;
+            right: -30px;
+            z-index: -1;
+        }
+
+        .decoration-2 {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, rgba(142, 68, 173, 0.2), transparent);
+            bottom: -20px;
+            left: -20px;
+        }
+
+        .footer {
+            position: absolute;
+            bottom: 15px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 12px;
+        }
+
+        .form-input {
+            display: block;
+            width: 100%;
+            padding: 14px 20px;
+            border-radius: 50px;
+            background: rgba(0, 0, 0, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            outline: none;
+            resize: vertical;
+        }
+
+        textarea.form-input {
+            border-radius: 15px;
+            min-height: 100px;
+            padding: 15px;
+            line-height: 1.5;
+        }
+
+        .form-input:focus {
+            border-color: rgba(52, 152, 219, 0.5);
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+
+        .form-input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: rgba(255, 255, 255, 0.6);
+            transition: color 0.3s ease;
+        }
+
+        .toggle-password:hover {
+            color: white;
+        }
+
+        .alert-message {
+            padding: 12px 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .alert-error{
+            color: #e74c3c;
+            background: rgba(231, 76, 60, 0.15);
+            border: 1px solid rgba(231, 76, 60, 0.3);
+        }
+
+        .alert-warning {
+            color: #f39c12; 
+            background: rgba(243, 156, 18, 0.15); 
+            border: 1px solid rgba(243, 156, 18, 0.3); 
+        }
+
+        .alert-success {
+            color: #2ecc71;
+            background: rgba(46, 204, 113, 0.15);
+            border: 1px solid rgba(46, 204, 113, 0.3);
+        }
+
+        @media (max-width: 480px) {
+            .vault-container {
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 26px;
+            }
+
+            .vault-icon {
+                width: 70px;
+                height: 70px;
+            }
+
+            .vault-icon i {
+                font-size: 30px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="vault-container">
+        <div class="vault-icon"><i class="fas fa-cog"></i></div>
+
+        <h1>Settings</h1>
+        <p class="subtitle">Secure Your Digital Life</p>
+
+        <div class="action-buttons">
+            <a href="{% url 'change_account_password' %}" class="btn btn-primary"><i class="fas fa-user-edit"></i> Edit Account Password</a>
+            <a href="{%url 'export_passwords' %}" class="btn btn-primary"><i class="fas fa-file-export"></i> Export Passwords</a>
+            <a href="{% url 'delete_account' %}" class="btn btn-primary"><i class="fas fa-trash"></i> Delete Account</a>
+        </div>
+        
+        <form action="{% url 'import_passwords' %}" method="post" enctype="multipart/form-data" id="import-form" class="add-password-form">
+            {% csrf_token %}
+            <div class="input-group">
+                <label for="importFileInput" class="btn btn-primary form-input" style="cursor: pointer; margin-bottom: 0;">
+                    <i class="fas fa-file-import"></i> Import Passwords
+                </label>
+                <input type="file" name="csv_file" id="importFileInput" style="display: none;" accept=".csv">
+            </div>
+            
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-upload"></i> Upload Passwords
+                </button>
+            </div>
+        </form>
+
+        <!-- Django template messages for success or error feedback -->
+        {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+            <div class="alert-message alert-{% if message.tags == 'error' %}error{% elif message.tags == 'warning' %}warning{% else %}success{% endif %}">
+                <i class="fas fa-{% if message.tags == 'error' %}exclamation-circle{% elif message.tags == 'warning' %}exclamation-triangle{% else %}check-circle{% endif %}"></i>
+                {{ message }}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <a href="{% url 'dashboard' %}" class="btn btn-cancel"><i class="fas fa-times"></i> Return To Dashboard</a>
+        <div class="security-info"><i class="fas fa-shield-alt"></i><span>256-bit AES encryption • Secure storage</span>
+        </div>
+
+        <div class="decoration"></div>
+        <div class="decoration decoration-2"></div>
+
+        <div class="footer">&copy; 2025 Secure Vault • All rights reserved</div>
+    </div>
+
+    <!-- JS to show file name -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const importFileInput = document.getElementById('importFileInput')
+            const importFileLabel = document.querySelector('label[for="importFileInput"]')
+
+            importFileInput.addEventListener('change', function() {
+                // Display appropriate file name
+                if (this.files.length > 0){
+                    importFileLabel.innerHTML = `<i class="fas fa-file-import"></i> File Selected: ${this.files[0].name}`
+                } else{
+                    importFileLabel.innerHTML = `<i class="fas fa-file-import"></i> Import Passwords`
+                }
+            });
+        });
+    </script>
+</body>
+</html>
